@@ -33,6 +33,26 @@ st.set_page_config(
 
 MODEL_DIR = Path(__file__).resolve().parent
 
+
+def _truthy(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in ("1", "true", "yes")
+
+
+def _lite_only_flag() -> bool:
+    """Hide Pro engine on free hosts. Env LITE_ONLY=1 or Streamlit secret LITE_ONLY."""
+    if _truthy(os.environ.get("LITE_ONLY", "")):
+        return True
+    try:
+        return _truthy(st.secrets.get("LITE_ONLY", False))
+    except Exception:
+        return False
+
+
+# Deploy flag: Docker sets LITE_ONLY=1; Streamlit Cloud can use Secrets → LITE_ONLY = true
+LITE_ONLY = _lite_only_flag()
+
 # Creative style presets — each tweaks prompt + guidance defaults
 STYLE_PRESETS = {
     "Clean Ink": {
@@ -428,13 +448,19 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("#### Engine")
-    engine_choice = st.radio(
-        "Mode",
-        ["⚡ Lite (deploy-ready)", "🚀 Pro (SD LoRA)"],
-        index=0 if st.session_state.engine != "pro" else 1,
-        help="Lite: instant, no GPU/downloads. Pro: trained diffusion model (~GB).",
-    )
-    want_pro = engine_choice.startswith("🚀")
+    if LITE_ONLY:
+        # Cloud / Docker Lite image — never offer Pro (no torch stack).
+        want_pro = False
+        st.session_state.engine = "lite"
+        st.caption("Deploy mode · Lite only")
+    else:
+        engine_choice = st.radio(
+            "Mode",
+            ["⚡ Lite (deploy-ready)", "🚀 Pro (SD LoRA)"],
+            index=0 if st.session_state.engine != "pro" else 1,
+            help="Lite: instant, no GPU/downloads. Pro: trained diffusion model (~GB).",
+        )
+        want_pro = engine_choice.startswith("🚀")
 
     if not want_pro:
         # Always-on lite path — zero wait.

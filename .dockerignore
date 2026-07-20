@@ -1,0 +1,45 @@
+# Heavy / local-only ML cache
+base_sd15/
+.ready
+lora_peft.safetensors
+conv_in.safetensors
+
+# Pro-only tooling (not needed for Lite image)
+requirements-pro.txt
+download_base_model.py
+doodle_inference.py
+model_config.json
+training_summary.json
+
+# Python / venv / git
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE / OS / secrets / logs
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.streamlit/secrets.toml
+.streamlit/cache/
+*.log
+
+# Outputs & docs noise
+outputs/
+*.png
+docs/
+README.md
+run_app.bat
+Dockerfile
+.dockerignore
