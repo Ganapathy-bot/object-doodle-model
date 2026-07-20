@@ -1,0 +1,36 @@
+# Local SD 1.5 cache (multi‑GB) — never commit
+base_sd15/
+.ready
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Env / secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Streamlit / logs
+.streamlit/cache/
+*.log
+
+# Generated outputs
+outputs/
+*.png
+!docs/**/*.png

@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "base_model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "resolution": 512,
+  "conditioning": "instruct_pix2pix_8_channel_unscaled_image_latents",
+  "lora": {
+    "rank": 16,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "to_k",
+      "to_q",
+      "to_v",
+      "to_out.0"
+    ]
+  },
+  "default_image_prompt": "convert the input object into one clean black ink doodle, preserve its shape and distinctive features, centred on a plain white background, no extra objects, no text",
+  "default_negative_prompt": "multiple objects, extra objects, collage, pattern, text, letters, labels, logo, watermark, frame, border, clutter, scenery, photorealistic, coloured background"
+}

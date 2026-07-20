@@ -1,0 +1,4 @@
+# Default / deploy-ready (Lite engine) — tiny, instant startup
+streamlit>=1.32
+Pillow>=10
+numpy>=1.26

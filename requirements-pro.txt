@@ -1,0 +1,9 @@
+# Optional Pro engine: Stable Diffusion 1.5 + doodle LoRA
+-r requirements.txt
+torch>=2.4
+diffusers==0.39.0
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.14.0
+safetensors>=0.5.3
+huggingface_hub>=0.24
